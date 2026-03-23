@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Session Manager Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <header class="header">
+      <div class="header-content">
+        <img src="icons/icon48.png" alt="Logo" class="logo">
+        <div class="header-title">
+          <h1>Tab Session Manager Pro</h1>
+          <span class="version">v1.1.0</span>
+        </div>
+      </div>
+      
+      <!-- Dark Mode Toggle -->
+      <div class="dark-mode-toggle">
+        <label class="toggle-label">
+          <input type="checkbox" id="darkModeToggle" disabled>
+          <span class="toggle-slider"></span>
+        </label>
+        <span class="pro-badge" id="darkModeProBadge">PRO</span>
+      </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-value" id="totalTabs">0</span>
+        <span class="stat-label">Open Tabs</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="sessionCount">0</span>
+        <span class="stat-label">/ <span id="sessionLimit">3</span> Sessions</span>
+      </div>
+      <div class="stat-item pro-status" id="proStatusBadge">
+        <span class="badge free">FREE</span>
+      </div>
+    </div>
+
+    <!-- Save Session Section -->
+    <section class="save-section">
+      <h2>💾 Save Current Session</h2>
+      <div class="save-form">
+        <input type="text" id="sessionName" placeholder="Session name (e.g., Work, Coding)" maxlength="50">
+        <button id="saveSessionBtn" class="btn btn-primary">
+          <span class="btn-icon">💾</span> Save
+        </button>
+      </div>
+      
+      <!-- Tags Input (Pro Feature) -->
+      <div class="tags-section" id="tagsSection">
+        <div class="pro-feature-header">
+          <label>🏷️ Tags (Pro)</label>
+          <span class="pro-badge">PRO</span>
+        </div>
+        <div class="tags-input-container">
+          <input type="text" id="tagsInput" placeholder="Add tags (press Enter)" disabled>
+          <div class="tags-list" id="tagsList"></div>
+        </div>
+      </div>
+      
+      <!-- Notes Input (Pro Feature) -->
+      <div class="notes-section" id="notesSection">
+        <div class="pro-feature-header">
+          <label for="sessionNotes">📝 Notes (Pro)</label>
+          <span class="pro-badge">PRO</span>
+        </div>
+        <textarea id="sessionNotes" placeholder="Add notes for this session..." rows="2" disabled></textarea>
+      </div>
+    </section>
+
+    <!-- Search & Filter Section -->
+    <section class="search-section">
+      <div class="search-input-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search sessions...">
+        <button id="clearSearchBtn" class="clear-btn" style="display: none;">✕</button>
+      </div>
+      
+      <div class="filter-controls">
+        <select id="sortBySelect">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="name-asc">Name (A-Z)</option>
+          <option value="name-desc">Name (Z-A)</option>
+          <option value="tabs-most">Most Tabs</option>
+          <option value="tabs-least">Least Tabs</option>
+        </select>
+        
+        <select id="filterTagSelect">
+          <option value="">All Tags</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Sessions List -->
+    <section class="sessions-section">
+      <div class="sessions-header">
+        <h2>📂 Saved Sessions</h2>
+        <button id="selectAllBtn" class="btn btn-secondary btn-small" style="display: none;">
+          Select All
+        </button>
+      </div>
+      
+      <div id="sessionsList" class="sessions-list">
+        <div class="empty-state">
+          <div class="empty-icon">📭</div>
+          <p>No sessions saved yet</p>
+          <p class="empty-hint">Save your first session above!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upgrade Section (For Free Users) -->
+    <section class="upgrade-section" id="upgradeSection">
+      <div class="upgrade-card">
+        <div class="upgrade-header">
+          <span class="upgrade-icon">🚀</span>
+          <h3>Upgrade to Pro</h3>
+        </div>
+        
+        <ul class="pro-features-list">
+          <li><span class="check">✅</span> Unlimited Sessions</li>
+          <li><span class="check">✅</span> Dark Mode</li>
+          <li><span class="check">✅</span> Session Notes</li>
+          <li><span class="check">✅</span> Session Tags</li>
+          <li><span class="check">✅</span> Priority Support</li>
+        </ul>
+        
+        <div class="price-tag">
+          <span class="price-old">$19</span>
+          <span class="price-current">$9</span>
+          <span class="price-period">One-time</span>
+        </div>
+        
+        <!-- License Activation -->
+        <div class="license-activation">
+          <input type="text" id="licenseKeyInput" placeholder="Enter license key from Gumroad">
+          <button id="activateLicenseBtn" class="btn btn-success">
+            <span class="btn-icon">🔑</span> Activate
+          </button>
+        </div>
+        
+        <!-- Gumroad Link -->
+        <a href="https://gumroad.com/l/tab-session-manager-pro" target="_blank" class="buy-link">
+          🛒 Buy License on Gumroad
+        </a>
+        
+        <p id="licenseMessage" class="license-message"></p>
+      </div>
+    </section>
+
+    <!-- Pro Active Section -->
+    <section class="pro-active-section" id="proActiveSection" style="display: none;">
+      <div class="pro-active-card">
+        <span class="pro-active-icon">⭐</span>
+        <h3>Pro Activated!</h3>
+        <p>License: <code id="activeLicenseKey">****</code></p>
+        <button id="deactivateLicenseBtn" class="btn btn-danger btn-small">
+          Deactivate
+        </button>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions">
+      <button id="exportDataBtn" class="btn btn-secondary btn-small" title="Export Data">
+        📤 Export
+      </button>
+      <button id="importDataBtn" class="btn btn-secondary btn-small" title="Import Data">
+        📥 Import
+      </button>
+      <button id="openSettingsBtn" class="btn btn-secondary btn-small" title="Settings">
+        ⚙️ Settings
+      </button>
+      <input type="file" id="importFileInput" accept=".json" style="display: none;">
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Tab Session Manager Pro v1.1.0</p>
+      <p class="footer-links">
+        <a href="https://github.com/Qureshi-1/tab-session-manager-pro" target="_blank">GitHub</a>
+        <span class="separator">|</span>
+        <a href="#" id="reportBugBtn">Report Bug</a>
+        <span class="separator">|</span>
+        <a href="#" id="rateUsBtn">Rate Us ⭐</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="modal-icon" id="modalIcon">⚠️</span>
+        <h3 id="modalTitle">Confirm Action</h3>
+      </div>
+      <p id="modalMessage">Are you sure you want to proceed?</p>
+      <div class="modal-actions">
+        <button id="modalCancelBtn" class="btn btn-secondary">Cancel</button>
+        <button id="modalConfirmBtn" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Session Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="modal-icon">✏️</span>
+        <h3>Edit Session</h3>
+      </div>
+      <div class="edit-form">
+        <label for="editSessionName">Session Name</label>
+        <input type="text" id="editSessionName" maxlength="50">
+        
+        <label for="editSessionNotes">Notes <span class="pro-label">(Pro)</span></label>
+        <textarea id="editSessionNotes" rows="3" disabled></textarea>
+        
+        <label>Tags <span class="pro-label">(Pro)</span></label>
+        <input type="text" id="editTagsInput" placeholder="Add tags (press Enter)" disabled>
+        <div class="tags-list" id="editTagsList"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="editCancelBtn" class="btn btn-secondary">Cancel</button>
+        <button id="editSaveBtn" class="btn btn-primary">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <span class="modal-icon">⚙️</span>
+        <h3>Settings</h3>
+        <button class="modal-close" id="settingsCloseBtn">✕</button>
+      </div>
+      <div class="settings-content">
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label">Auto-save on close</span>
+            <span class="setting-desc">Automatically save session when closing browser</span>
+          </div>
+          <label class="toggle-label">
+            <input type="checkbox" id="autoSaveToggle" disabled>
+            <span class="toggle-slider"></span>
+            <span class="pro-badge">PRO</span>
+          </label>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label">Show notifications</span>
+            <span class="setting-desc">Show toast notifications for actions</span>
+          </div>
+          <label class="toggle-label">
+            <input type="checkbox" id="notificationsToggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label">Confirm before delete</span>
+            <span class="setting-desc">Ask for confirmation before deleting sessions</span>
+          </div>
+          <label class="toggle-label">
+            <input type="checkbox" id="confirmDeleteToggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label">Open tabs in background</span>
+            <span class="setting-desc">Restored tabs open in background</span>
+          </div>
+          <label class="toggle-label">
+            <input type="checkbox" id="backgroundTabsToggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label">Keyboard shortcuts</span>
+            <span class="setting-desc">Ctrl+Shift+S: Quick Save | Ctrl+Shift+R: Restore Last</span>
+          </div>
+          <a href="chrome://extensions/shortcuts" target="_blank" class="btn btn-secondary btn-small">
+            Configure
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
