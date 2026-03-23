@@ -24,17 +24,18 @@ const CONFIG = {
   FREE_SESSION_LIMIT: 3,
   LICENSE_PREFIX: 'TSM-PRO-',
   SECRET_KEY: 'BACKPORT_SECRET_2024',
+  // TODO: Update this URL after creating your Gumroad product
   GUMROAD_PRODUCT_URL: 'https://gumroad.com/l/tab-session-manager-pro',
   GITHUB_URL: 'https://github.com/Qureshi-1/tab-session-manager-pro',
   VERSION: '1.1.0'
 };
 
 // Valid license patterns for offline verification
+// Gumroad license keys will match one of these patterns
 const VALID_LICENSE_PATTERNS = [
   /^TSM-PRO-[A-Z0-9]{4}-[A-Z0-9]{4}$/,
   /^BACKPORT-PRO-[0-9]{3,6}$/,
-  /^GUMROAD-TSM-[A-Z0-9]{8}$/,
-  /^TSM-PRO-TEST-[0-9]{4}$/
+  /^GUMROAD-TSM-[A-Z0-9]{8}$/
 ];
 
 // ============================================
@@ -1120,15 +1121,17 @@ function setupEventListeners() {
     e.target.value = '';
   });
   
-  // Footer links
+  // Footer links - Rate Us and Report Bug
   $('rateUsBtn')?.addEventListener('click', e => {
     e.preventDefault();
-    chrome.tabs.create({ url: 'https://chrome.google.com/webstore' });
+    // TODO: Update this URL after publishing to Chrome Web Store
+    // Format: https://chrome.google.com/webstore/detail/EXTENSION_ID/reviews
+    chrome.tabs.create({ url: 'https://chrome.google.com/webstore/detail/tab-session-manager-pro/reviews' });
   });
   
   $('reportBugBtn')?.addEventListener('click', e => {
     e.preventDefault();
-    chrome.tabs.create({ url: `${CONFIG.GITHUB_URL}/issues` });
+    chrome.tabs.create({ url: 'https://github.com/Qureshi-1/tab-session-manager-pro/issues' });
   });
   
   // Keyboard shortcuts in popup
